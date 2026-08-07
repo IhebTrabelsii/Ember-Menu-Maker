@@ -1,0 +1,13 @@
+{
+  "tailwindCSS.validate": false,
+  "tailwindCSS.lint.invalidScreen": "ignore",
+  "tailwindCSS.lint.unknownAtRules": "ignore",
+  "tailwindCSS.lint.recommendedVariantOrder": "ignore",
+  "tailwindCSS.lint.duplicateVariant": "ignore",
+  "tailwindCSS.lint.cssSyntax": "ignore",
+  "css.lint.unknownAtRules": "ignore",
+  "scss.lint.unknownAtRules": "ignore",
+  "cSpell.words": [
+    "supabase"
+  ]
+}

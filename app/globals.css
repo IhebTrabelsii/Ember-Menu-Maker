@@ -1,0 +1,145 @@
+/* Arabic support kept as a CSS import — it's an optional, toggled layout
+   (RTL) rather than a font on the critical path, so it doesn't need to go
+   through next/font. */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-body);
+  --font-body: var(--font-body);
+  --font-display: var(--font-display);
+  --font-ticket: var(--font-ticket);
+  --font-arabic: 'Cairo', sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* ---- Core brand (unchanged) ---- */
+  --background: #0F0D0C;   /* Ember dark ink */
+  --foreground: #F5F1EC;   /* warmed off-white, softer than pure #EDEDED under candlelight */
+  --primary: #D6482F;      /* Ember red */
+  --accent: #C9A24B;       /* Ember gold */
+
+  /* ---- Supporting tones (new, derived — no new hues) ---- */
+  --ink-2: #161210;        /* slightly lifted panel background, for depth against pure black */
+  --paper: #F5EFE6;        /* ticket / QR-card paper */
+  --paper-warm: #F7F0E4;
+  --ember-deep: #B93A24;   /* hover state */
+  --ember-light: #E8753A;  /* glow / gradient end */
+  --gold-soft: #D4B76A;
+  --line: #2E2521;         /* hairline / border */
+  --muted: #A79A8D;        /* secondary text on dark */
+
+  --card: var(--ink-2);
+  --card-foreground: var(--foreground);
+  --secondary: var(--line);
+  --secondary-foreground: var(--foreground);
+  --muted-foreground: #8A7A6A;
+  --accent-foreground: #0F0D0C;
+  --border: var(--line);
+  --input: var(--ink-2);
+  --ring: var(--accent);
+  --radius: 0.625rem;
+}
+
+html {
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Visible keyboard focus everywhere — quality floor, not decoration */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- UTILITY CLASSES ---------- */
+
+@layer utilities {
+  .shadow-luxury {
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28), 0 2px 8px rgba(0, 0, 0, 0.18);
+  }
+  .shadow-luxury-lg {
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38), 0 6px 20px rgba(0, 0, 0, 0.22);
+  }
+
+  /* Legibility shadow for display text sitting over the photograph */
+  .text-shadow-hero {
+    text-shadow: 0 4px 28px rgba(0, 0, 0, 0.55), 0 1px 4px rgba(0, 0, 0, 0.85);
+  }
+  .text-shadow-soft {
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Printed-ticket rule, used to echo the QR mockup's dashed dividers
+     in feature cards, pricing cards, and step numerals */
+  .rule-dashed {
+    border-top: 1px dashed rgba(46, 37, 33, 0.9);
+  }
+  .rule-dashed-light {
+    border-top: 1px dashed rgba(0, 0, 0, 0.18);
+  }
+
+  /* Tabular numerals for prices / counters so digits don't jiggle in width */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+  }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Arabic font class */
+.arabic {
+  font-family: 'Cairo', sans-serif;
+}
+
+/* Form elements */
+input, textarea, select {
+  background: var(--ink-2) !important;
+  color: var(--foreground) !important;
+}
+input::placeholder {
+  color: var(--muted-foreground) !important;
+}
+
+.card-dark {
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+.btn-primary:hover {
+  background: var(--ember-deep);
+}
