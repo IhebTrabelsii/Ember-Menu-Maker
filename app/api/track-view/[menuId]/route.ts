@@ -20,7 +20,7 @@ export async function POST(
       .select('id, views')
       .eq('menu_id', menuId)
       .eq('view_date', today)
-      .single();
+      .maybeSingle();
 
     if (existing) {
       const { error } = await supabase

@@ -275,73 +275,6 @@ export default function SettingsPage() {
             </Field>
           </Section>
 
-          <Section title="Appearance" description="Choose a template and an accent color for your menu.">
-            <Field label="Template style">
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                {TEMPLATES.map((tpl) => {
-                  const active = menu.template_style === tpl.id;
-                  return (
-                    <button
-                      key={tpl.id}
-                      type="button"
-                      onClick={() => setMenu({ ...menu, template_style: tpl.id })}
-                      className={`text-left rounded-lg border p-3 transition ${
-                        active ? 'border-[var(--ember)] bg-[var(--ember)]/10' : 'border-[var(--line)] hover:border-gray-500'
-                      }`}
-                    >
-                      <div
-                        className="h-10 rounded-md border flex items-center px-2 gap-1.5 mb-2"
-                        style={{ backgroundColor: tpl.swatchBg, borderColor: 'rgba(255,255,255,0.08)' }}
-                      >
-                        <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: tpl.swatchAccent }} />
-                        <span className="h-1.5 flex-1 rounded-full" style={{ backgroundColor: tpl.swatchText, opacity: 0.35 }} />
-                      </div>
-                      <div className="flex items-center justify-between">
-                        <span className={`text-sm font-medium ${active ? 'text-white' : 'text-gray-300'}`}>{tpl.label}</span>
-                        {active && <Icon name="check" className="w-3.5 h-3.5 text-[var(--ember)]" />}
-                      </div>
-                      <p className="text-xs text-[var(--muted)] mt-0.5 leading-snug">{tpl.description}</p>
-                    </button>
-                  );
-                })}
-              </div>
-            </Field>
-
-            <Field label="Accent color" hint="Used for prices, badges, and highlights across your menu.">
-              <div className="flex flex-wrap items-center gap-2 mb-3">
-                {COLOR_PRESETS.map((c) => (
-                  <button
-                    key={c.hex}
-                    type="button"
-                    title={c.label}
-                    aria-label={c.label}
-                    onClick={() => setMenu({ ...menu, primary_color: c.hex })}
-                    className="w-8 h-8 rounded-full border-2 transition"
-                    style={{
-                      backgroundColor: c.hex,
-                      borderColor: accentColor.toLowerCase() === c.hex.toLowerCase() ? 'white' : 'transparent',
-                    }}
-                  />
-                ))}
-              </div>
-              <div className="flex items-center gap-3">
-                <input
-                  type="color"
-                  value={accentColor}
-                  onChange={(e) => setMenu({ ...menu, primary_color: e.target.value })}
-                  className="w-11 h-11 border border-[var(--line)] rounded-lg cursor-pointer bg-[var(--ink)] shrink-0"
-                />
-                <input
-                  type="text"
-                  value={accentColor}
-                  onChange={(e) => setMenu({ ...menu, primary_color: e.target.value })}
-                  className={inputClass}
-                  placeholder="#e11d48"
-                />
-              </div>
-            </Field>
-          </Section>
-
           <Section title="Language & region" description="Sets reading direction and menu-wide text alignment.">
             <div className="flex gap-3">
               {[
@@ -389,24 +322,7 @@ export default function SettingsPage() {
               />
             </div>
 
-            <div className="flex items-center gap-2 pt-1">
-              <a
-                href={`/menu/${menu.id}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--ember)] hover:text-[var(--ember-hover)] transition"
-              >
-                View live menu <Icon name="external" className="w-3.5 h-3.5" />
-              </a>
-              <span className="text-[var(--line)]">·</span>
-              <button
-                type="button"
-                onClick={handleCopyLink}
-                className="inline-flex items-center gap-1.5 text-sm text-[var(--muted)] hover:text-white transition"
-              >
-                <Icon name="copy" className="w-3.5 h-3.5" /> {copied ? 'Copied' : 'Copy link'}
-              </button>
-            </div>
+
           </Section>
 
           {status && (
